@@ -27,6 +27,12 @@
     <!-- Filesystem -->
     <plugin id="org.eclipse.core.filesystem.linux.x86_64" os="linux" arch="x86_64" version="0.0.0"/>
     <plugin id="org.eclipse.core.filesystem.linux.aarch64" os="linux" arch="aarch64" version="0.0.0"/>
+    <plugin id="org.eclipse.core.filesystem.linux.loongarch64" os="linux" arch="loongarch64" version="0.0.0"/>
     <plugin id="org.eclipse.core.filesystem.macosx" os="macosx" version="0.0.0"/>
+
+    <!-- LoongArch64 native fragments. Eclipse's p2 repositories do not ship them,
+         they are republished from the local Eclipse installation. -->
+    <plugin id="org.eclipse.swt.gtk.linux.loongarch64" os="linux" arch="loongarch64" version="0.0.0" fragment="true"/>
+    <plugin id="org.eclipse.equinox.launcher.gtk.linux.loongarch64" os="linux" arch="loongarch64" version="0.0.0" fragment="true"/>
 
 </feature>

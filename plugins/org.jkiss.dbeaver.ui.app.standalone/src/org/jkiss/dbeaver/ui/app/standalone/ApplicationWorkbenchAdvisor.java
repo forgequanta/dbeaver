@@ -424,16 +424,9 @@ public class ApplicationWorkbenchAdvisor extends IDEWorkbenchAdvisor {
             registerSharedImage(entry.getKey(), DBeaverIcons.getImageDescriptor(entry.getValue()));
         }
 
-        Map<String, String> disabledIcons = Map.of(
-            ISharedImages.IMG_ELCL_REMOVE_DISABLED, ISharedImages.IMG_ELCL_REMOVE,
-            ISharedImages.IMG_ELCL_REMOVEALL_DISABLED, ISharedImages.IMG_ELCL_REMOVEALL,
-            ISharedImages.IMG_ELCL_STOP_DISABLED, ISharedImages.IMG_ELCL_STOP,
-            ISharedImages.IMG_TOOL_COPY_DISABLED, ISharedImages.IMG_TOOL_COPY,
-            ISharedImages.IMG_TOOL_PASTE_DISABLED, ISharedImages.IMG_TOOL_PASTE
-        );
-        for (Map.Entry<String, String> entry : disabledIcons.entrySet()) {
-            registerSharedImage(entry.getKey(), WorkbenchImages.getImageDescriptor(entry.getValue()).asDisabledDescriptor());
-        }
+        // ImageDescriptor.asDisabledDescriptor() was added in a newer JFace version than the
+        // Eclipse 2025-12 target platform used by the LoongArch64 build. Keep the default
+        // disabled shared images in that case.
     }
 
     private void registerSharedImage(@NotNull String key, @NotNull ImageDescriptor descriptor) {

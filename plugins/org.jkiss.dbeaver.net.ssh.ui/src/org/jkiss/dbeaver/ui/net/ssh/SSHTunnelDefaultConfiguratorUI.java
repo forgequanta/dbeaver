@@ -786,7 +786,7 @@ public class SSHTunnelDefaultConfiguratorUI implements IObjectPropertyConfigurat
                     SelectionListener.widgetSelectedAdapter(e -> {
                         FileDialog dialog = new FileDialog(getShell(), SWT.OPEN | SWT.SINGLE);
                         dialog.setText(SSHUIMessages.model_ssh_configurator_dialog_choose_agent_sock);
-                        dialog.setFilterExtensions("*.sock", "*"); //$NON-NLS-1$
+                        dialog.setFilterExtensions(new String[]{"*.sock", "*"}); //$NON-NLS-1$
                         String selected = dialog.open();
                         if (selected != null) {
                             agentSockText.setText(selected);

@@ -37,10 +37,26 @@
                 <module>org.jkiss.dbeaver.app.base.feature</module>
                 <module>org.jkiss.dbeaver.app.local.feature</module>
                 <module>org.jkiss.dbeaver.standalone.feature</module>
+                <module>org.jkiss.dbeaver.ce.feature</module>
+            </modules>
+        </profile>
+
+        <!-- Windows Store product feature is only built on Windows. -->
+        <profile>
+            <id>windows-features</id>
+            <activation><os><family>windows</family></os></activation>
+            <modules>
+                <module>org.jkiss.dbeaver.msstore.feature</module>
+            </modules>
+        </profile>
+
+        <!-- Test features are opt-in (use -Ptest-features). -->
+        <profile>
+            <id>test-features</id>
+            <activation><property><name>test-features</name></property></activation>
+            <modules>
                 <module>org.jkiss.dbeaver.test.feature</module>
                 <module>org.jkiss.dbeaver.test.base.feature</module>
-                <module>org.jkiss.dbeaver.msstore.feature</module>
-                <module>org.jkiss.dbeaver.ce.feature</module>
             </modules>
         </profile>
     </profiles>

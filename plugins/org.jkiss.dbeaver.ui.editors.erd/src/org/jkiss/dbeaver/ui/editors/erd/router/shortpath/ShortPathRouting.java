@@ -381,8 +381,8 @@ public class ShortPathRouting extends ERDConnectionRouter {
     }
 
     private static boolean pointListContainsPoint(@NotNull PointList pointList, @NotNull Point point) {
-        for (Point p : pointList) {
-            if (p.equals(point)) {
+        for (int i = 0; i < pointList.size(); i++) {
+            if (pointList.getPoint(i).equals(point)) {
                 return true;
             }
         }

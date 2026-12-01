@@ -119,7 +119,6 @@
                 <module>org.jkiss.dbeaver.core</module>
                 <module>org.jkiss.dbeaver.ui.app.standalone</module>
                 <module>org.jkiss.dbeaver.ui.app.eclipse</module>
-                <module>org.jkiss.dbeaver.ui.app.msstore</module>
                 <module>org.jkiss.dbeaver.ext.athena.ui</module>
                 <module>org.jkiss.dbeaver.ext.bigquery.ui</module>
                 <module>org.jkiss.dbeaver.ext.clickhouse.ui</module>
@@ -155,8 +154,6 @@
                 <module>org.jkiss.dbeaver.ext.altibase.ui</module>
                 <module>org.jkiss.dbeaver.ext.yashandb.ui</module>
 
-                <module>org.jkiss.dbeaver.ext.wmi</module>
-
                 <module>org.jkiss.dbeaver.ui</module>
                 <module>org.jkiss.dbeaver.ui.editors.acl</module>
                 <module>org.jkiss.dbeaver.ui.editors.base</module>
@@ -182,8 +179,6 @@
                 <module>org.jkiss.dbeaver.ui.statistics</module>
 
                 <module>org.jkiss.dbeaver.ui.swt.linux</module>
-                <module>org.jkiss.dbeaver.ui.swt.macos</module>
-                <module>org.jkiss.dbeaver.ui.swt.windows</module>
 
                 <module>org.jkiss.dbeaver.tasks.native.ui</module>
                 <module>org.jkiss.dbeaver.tasks.ui</module>
@@ -207,6 +202,26 @@
                 <module>org.jkiss.dbeaver.team.git.ui</module>
 
                 <module>org.jkiss.dbeaver.ui.app.devtools</module>
+            </modules>
+        </profile>
+
+        <!-- Windows-only components are not part of the build on other platforms. -->
+        <profile>
+            <id>desktop-windows</id>
+            <activation><os><family>windows</family></os></activation>
+            <modules>
+                <module>org.jkiss.dbeaver.ui.app.msstore</module>
+                <module>org.jkiss.dbeaver.ext.wmi</module>
+                <module>org.jkiss.dbeaver.ui.swt.windows</module>
+            </modules>
+        </profile>
+
+        <!-- macOS-only components are not part of the build on other platforms. -->
+        <profile>
+            <id>desktop-macos</id>
+            <activation><os><family>mac</family></os></activation>
+            <modules>
+                <module>org.jkiss.dbeaver.ui.swt.macos</module>
             </modules>
         </profile>
     </profiles>
