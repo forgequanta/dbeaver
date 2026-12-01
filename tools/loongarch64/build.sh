@@ -27,11 +27,6 @@ REPO_ROOT=$(cd "$SCRIPT_DIR/../.." && pwd)
 JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-loong64}
 ECLIPSE_P2=${ECLIPSE_P2:-https://mirrors.tuna.tsinghua.edu.cn/eclipse/releases/2025-12/202512101000/}
 
-# The Loongnix JDK 21 package does not ship lib/ct.sym, which is required by
-# javac --release. Prefer a prepared JDK that has it.
-if [ ! -f "$JAVA_HOME/lib/ct.sym" ] && [ -f "$HOME/opt/jdk21/lib/ct.sym" ]; then
-    JAVA_HOME="$HOME/opt/jdk21"
-fi
 export JAVA_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
@@ -39,9 +34,12 @@ if [ ! -x "$JAVA_HOME/bin/java" ]; then
     echo "JDK 21 not found at $JAVA_HOME" >&2
     exit 1
 fi
+
+# The Loongnix JDK 21 package does not ship lib/ct.sym, which javac --release
+# needs. Fall back to the JDT (ECJ) compiler in that case.
+COMPILER_ARGS=
 if [ ! -f "$JAVA_HOME/lib/ct.sym" ]; then
-    echo "Warning: $JAVA_HOME/lib/ct.sym is missing; Tycho may fail to compile with --release 21." >&2
-    echo "         Use a full JDK 21 package or copy ct.sym from one." >&2
+    COMPILER_ARGS="-Dtycho.compiler.id=jdt"
 fi
 
 if [ -z "${MVN:-}" ]; then
@@ -60,7 +58,7 @@ fi
 "$MVN" -B -f "$REPO_ROOT/product/aggregate/pom.xml" -T1C \
     -Pproduct-dbeaver-ce,loongarch64 \
     -pl '!:org.jkiss.dbeaver.git.feature' \
-    -DskipTests -Dmaven.test.skip=true \
+    -DskipTests -Dmaven.test.skip=true $COMPILER_ARGS \
     -Declipse.p2.mirrors=false -Dtycho.disableP2Mirrors=true \
     -Drepo.p2.eclipse.url="$ECLIPSE_P2" \
     -Djava.version=21 -Djava.version.runtime=21 \
